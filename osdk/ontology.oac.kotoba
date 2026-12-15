@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1920
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.petroleumrefiningisic1920.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1920")
+  (:iri-base "https://itonami.cloud/ns/petroleum-refining-isic-1920#")
+
+  (class :petroleum-refining-isic-1920/RefiningBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-isic-1920/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-isic-1920/entityId)
+    (:required [:petroleum-refining-isic-1920/entityId :petroleum-refining-isic-1920/batchId :petroleum-refining-isic-1920/feedstockType :petroleum-refining-isic-1920/volumeLiters :petroleum-refining-isic-1920/intakeTimestamp :petroleum-refining-isic-1920/assayVerified])
+    (:invariant "A batch must pass assay verification before being assigned to any processing unit.")
+    (:meaning "governor"))
+
+  (class :petroleum-refining-isic-1920/RefinerySafetyAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-isic-1920/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-isic-1920/entityId)
+    (:required [:petroleum-refining-isic-1920/entityId :petroleum-refining-isic-1920/assessmentId :petroleum-refining-isic-1920/jurisdictionCode :petroleum-refining-isic-1920/hazardLevel :petroleum-refining-isic-1920/assessmentTimestamp :petroleum-refining-isic-1920/compliant])
+    (:invariant "Operating temperature and pressure must remain within registry-defined safe ranges or a directive is issued.")
+    (:meaning "governor"))
+
+  (class :petroleum-refining-isic-1920/ProcessingUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-isic-1920/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-isic-1920/entityId)
+    (:required [:petroleum-refining-isic-1920/entityId :petroleum-refining-isic-1920/unitId :petroleum-refining-isic-1920/unitType :petroleum-refining-isic-1920/operatingTemperatureCelsius :petroleum-refining-isic-1920/operatingPressureBar :petroleum-refining-isic-1920/isOnline])
+    (:invariant "Total product yield plus flare volume must not exceed input feedstock volume by more than 2 percent.")
+    (:meaning "audit"))
+
+  (class :petroleum-refining-isic-1920/ProductYieldRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-isic-1920/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-isic-1920/entityId)
+    (:required [:petroleum-refining-isic-1920/entityId :petroleum-refining-isic-1920/yieldRecordId :petroleum-refining-isic-1920/productType :petroleum-refining-isic-1920/yieldVolumeLiters :petroleum-refining-isic-1920/yieldRatePercent :petroleum-refining-isic-1920/flareVolumeLiters :petroleum-refining-isic-1920/contaminationPpm])
+    (:invariant "Only operators with certification level advanced or master may acknowledge critical or emergency directives.")
+    (:meaning "governor"))
+
+  (class :petroleum-refining-isic-1920/RefineryOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-isic-1920/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-isic-1920/entityId)
+    (:required [:petroleum-refining-isic-1920/entityId :petroleum-refining-isic-1920/operatorId :petroleum-refining-isic-1920/operatorName :petroleum-refining-isic-1920/certificationLevel :petroleum-refining-isic-1920/certifiedSince :petroleum-refining-isic-1920/activeStatus])
+    (:invariant "No batch may be processed in a unit whose covering safety assessment is non-compliant for the active jurisdiction.")
+    (:meaning "governor"))
+
+  (class :petroleum-refining-isic-1920/SafetyGovernorDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:petroleum-refining-isic-1920/DomainGovernedArtifact])
+    (:primary-key :petroleum-refining-isic-1920/entityId)
+    (:required [:petroleum-refining-isic-1920/entityId :petroleum-refining-isic-1920/directiveId :petroleum-refining-isic-1920/directiveType :petroleum-refining-isic-1920/issuedTimestamp :petroleum-refining-isic-1920/acknowledged :petroleum-refining-isic-1920/severity])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A directive issued by the Refinery Safety Governor to enforce process-safety limits or trigger corrective action."))
+
+  (relation :petroleum-refining-isic-1920/batchProcessedByUnit
+    (:from :petroleum-refining-isic-1920/RefiningBatch)
+    (:to :petroleum-refining-isic-1920/ProcessingUnit)
+    (:foreign-key :petroleum-refining-isic-1920/entityId))
+
+  (relation :petroleum-refining-isic-1920/unitYieldsProduct
+    (:from :petroleum-refining-isic-1920/ProcessingUnit)
+    (:to :petroleum-refining-isic-1920/ProductYieldRecord)
+    (:foreign-key :petroleum-refining-isic-1920/entityId))
+
+  (relation :petroleum-refining-isic-1920/unitGovernedByDirective
+    (:from :petroleum-refining-isic-1920/SafetyGovernorDirective)
+    (:to :petroleum-refining-isic-1920/ProcessingUnit)
+    (:foreign-key :petroleum-refining-isic-1920/entityId))
+
+  (relation :petroleum-refining-isic-1920/operatorSupervisesUnit
+    (:from :petroleum-refining-isic-1920/RefineryOperator)
+    (:to :petroleum-refining-isic-1920/ProcessingUnit)
+    (:foreign-key :petroleum-refining-isic-1920/entityId))
+
+  (relation :petroleum-refining-isic-1920/assessmentCoversBatch
+    (:from :petroleum-refining-isic-1920/RefinerySafetyAssessment)
+    (:to :petroleum-refining-isic-1920/RefiningBatch)
+    (:foreign-key :petroleum-refining-isic-1920/entityId))
+
+  (action :petroleum-refining-isic-1920/verify-batch-assay
+    (:target :petroleum-refining-isic-1920/RefiningBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run assay verification checks on a received batch and mark it as verified or rejected."))
+
+  (action :petroleum-refining-isic-1920/issue-safety-directive
+    (:target :petroleum-refining-isic-1920/SafetyGovernorDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new safety governor directive targeting a processing unit based on sensor readings."))
+
+  (action :petroleum-refining-isic-1920/record-product-yield
+    (:target :petroleum-refining-isic-1920/ProductYieldRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log the output yield from a processing unit run including volume, rate, flare, and contamination."))
+
+  (action :petroleum-refining-isic-1920/acknowledge-directive
+    (:target :petroleum-refining-isic-1920/SafetyGovernorDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a safety governor directive as acknowledged by the responsible operator."))
+
+  (action :petroleum-refining-isic-1920/certify-operator
+    (:target :petroleum-refining-isic-1920/RefineryOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update an operator's certification level and set the certified-since timestamp."))
+
+)
