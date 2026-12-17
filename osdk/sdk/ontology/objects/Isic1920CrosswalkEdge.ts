@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RefiningBatch } from './RefiningBatch.js';
-import type { ProductYieldRecord } from './ProductYieldRecord.js';
-import type { SafetyGovernorDirective } from './SafetyGovernorDirective.js';
-import type { RefineryOperator } from './RefineryOperator.js';
+import type { Isic1920ConceptNode } from './Isic1920ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcessingUnit {
+export namespace Isic1920CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnline'
-    | 'operatingPressureBar'
-    | 'operatingTemperatureCelsius'
-    | 'unitId'
-    | 'unitType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly activeDirectives: $SingleLinkAccessor<SafetyGovernorDirective>;
-    readonly sourceBatches: $SingleLinkAccessor<RefiningBatch>;
-    readonly supervisingOperators: $SingleLinkAccessor<RefineryOperator>;
-    readonly yieldRecords: ProductYieldRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1920ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace ProcessingUnit {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,33 +82,33 @@ export namespace ProcessingUnit {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnline'
+     *   display name: 'MappingRelation'
      */
-    readonly isOnline: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatingPressureBar'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatingPressureBar: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatingTemperatureCelsius'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatingTemperatureCelsius: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly unitId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitType'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly unitType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,35 +124,35 @@ export namespace ProcessingUnit {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcessingUnit, ProcessingUnit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1920CrosswalkEdge, Isic1920CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessingUnit.Props = keyof ProcessingUnit.Props,
-  > = $Osdk.Instance<ProcessingUnit, OPTIONS, K>;
+    K extends keyof Isic1920CrosswalkEdge.Props = keyof Isic1920CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1920CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessingUnit.Props = keyof ProcessingUnit.Props,
+    K extends keyof Isic1920CrosswalkEdge.Props = keyof Isic1920CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcessingUnit extends $ObjectTypeDefinition {
+export interface Isic1920CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcessingUnit';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1920CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcessingUnit.ObjectSet;
-    props: ProcessingUnit.Props;
-    linksType: ProcessingUnit.Links;
-    strictProps: ProcessingUnit.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProcessingUnit';
-    description: 'A physical refinery unit (cracker, hydroskimmer, reformer, etc.) performing thermal or catalytic processing.';
-    displayName: 'Processing Unit';
+    objectSet: Isic1920CrosswalkEdge.ObjectSet;
+    props: Isic1920CrosswalkEdge.Props;
+    linksType: Isic1920CrosswalkEdge.Links;
+    strictProps: Isic1920CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1920CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1920 concepts to external registries.';
+    displayName: 'ISIC-1920 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,21 +160,30 @@ export interface ProcessingUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      activeDirectives: $ObjectMetadata.Link<SafetyGovernorDirective, false>;
-      sourceBatches: $ObjectMetadata.Link<RefiningBatch, false>;
-      supervisingOperators: $ObjectMetadata.Link<RefineryOperator, false>;
-      yieldRecords: $ObjectMetadata.Link<ProductYieldRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic1920ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface ProcessingUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +217,33 @@ export interface ProcessingUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnline'
+       *   display name: 'MappingRelation'
        */
-      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatingPressureBar'
+       *   display name: 'OntologyVerificationState'
        */
-      operatingPressureBar: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatingTemperatureCelsius'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatingTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitId'
+       *   display name: 'TargetConceptCode'
        */
-      unitId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitType'
+       *   display name: 'TargetSchemeCode'
        */
-      unitType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,21 +257,21 @@ export interface ProcessingUnit extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcessingUnit';
+    rid: 'ri.Isic1920CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcessingUnit = {
+export const Isic1920CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProcessingUnit',
+  apiName: 'Isic1920CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcessingUnit',
+    rid: 'ri.Isic1920CrosswalkEdge',
   },
-} satisfies ProcessingUnit & { internalDoNotUseMetadata: { rid: string } } as ProcessingUnit;
+} satisfies Isic1920CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1920CrosswalkEdge;
