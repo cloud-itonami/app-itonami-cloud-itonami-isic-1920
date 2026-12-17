@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1920" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-192-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.petroleumrefiningisic1920" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1920" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1920" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Petroleum Refining Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 1920 petroleum refining covering batch intake, refinery safety governance, unit processing, and product yield for a community refiner." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/petroleum-refining-isic-1920-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1920 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1920: cloud-itonami-isic-1920" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1920ToRepositoryAnchor",
+    "fromObject": "Isic1920SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1920ToCanonicalParent",
+    "fromObject": "Isic1920SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1920-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "RefiningBatch": "entityId",
-  "RefinerySafetyAssessment": "entityId",
-  "ProcessingUnit": "entityId",
-  "ProductYieldRecord": "entityId",
-  "RefineryOperator": "entityId",
-  "SafetyGovernorDirective": "entityId"
+  "Isic1920SchemeEntry": "schemeEntryId",
+  "Isic1920ConceptNode": "conceptNodeId",
+  "Isic1920CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1920Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "verify-batch-assay": {
-    "objectType": "RefiningBatch",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1920SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "issue-safety-directive": {
-    "objectType": "SafetyGovernorDirective",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic1920ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-product-yield": {
-    "objectType": "ProductYieldRecord",
-    "primaryKey": "entityId"
-  },
-  "acknowledge-directive": {
-    "objectType": "SafetyGovernorDirective",
-    "primaryKey": "entityId"
-  },
-  "certify-operator": {
-    "objectType": "RefineryOperator",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1920CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
